@@ -1,0 +1,41 @@
+class Inv:
+    def __init__(self):
+        self.d = {}  # тов -> кол
+    def add(self, n, q=1):
+        if q <= 0:
+            print("err")
+            return
+        self.d[n] = self.d.get(n, 0) + q
+        print(n, "+", q)
+    def rem(self, n, q=None):
+        if n not in self.d:
+            print("net", n)
+            return
+        if q is None or q >= self.d[n]:
+            del self.d[n]
+            print("del", n)
+        else:
+            self.d[n] -= q
+            print(n, "-", q)
+    def upd(self, n, q):
+        if n not in self.d:
+            print("net", n)
+            return
+        if q <= 0:
+            self.rem(n)
+        else:
+            self.d[n] = q
+            print(n, "=", q)
+    def show(self):
+        if not self.d:
+            print("pusto")
+        else:
+            for k, v in self.d.items():
+                print(k, v)
+i = Inv()
+i.add("apple", 5)
+i.add("banana", 3)
+i.add("apple", 2)
+i.upd("banana", 10)
+i.rem("apple", 3)
+i.show()
