@@ -1,0 +1,17 @@
+cnt = {}
+ips = set()
+
+with open("log.txt") as f:
+    for line in f:
+        p = line.split()
+        if len(p) < 2:
+            continue
+        ip, st = p[0], p[1]
+        ips.add(ip)
+        if st == "200":
+            cnt[ip] = cnt.get(ip, 0) + 1
+
+print("Уникальные IP:", ips)
+print("Запросы 200:")
+for ip, c in cnt.items():
+    print(ip, c)
