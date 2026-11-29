@@ -1,0 +1,15 @@
+def primes():
+    n = 2
+    while True:
+        ok = True
+        for d in range(2, int(n**0.5) + 1):
+            if n % d == 0:
+                ok = False
+                break
+        if ok:
+            yield n
+        n += 1
+
+g = primes()
+for _ in range(20):
+    print(next(g))
