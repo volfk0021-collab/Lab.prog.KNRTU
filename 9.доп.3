@@ -1,0 +1,11 @@
+def batch_generator(it, size):
+    b = []
+    for x in it:
+        b.append(x)
+        if len(b) == size:
+            yield b
+            b = []
+    if b:
+        yield b
+
+print(list(batch_generator([1,2,3,4,5], 2)))
