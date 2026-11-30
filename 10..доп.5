@@ -1,0 +1,21 @@
+a = open('logпример.txt')
+A = [x for x in a.readlines()]
+
+s = {'ERROR': 0, 'WARNING': 0, 'INFO': 0}
+
+with open('result.txt', 'w', encoding='utf-8') as out:
+    for i in A:
+        for k in s:
+            if k in i:
+                s[k] += 1
+
+        if 'ERROR' in i:
+            F = [x for x in i.split()]
+            line = f"{F[0]} {F[1]}"
+            out.write(line + '\n')
+
+with open('report.txt', 'w', encoding='utf-8') as rep:
+    for k, v in s.items():
+        txt = f"{k}: {v}"
+        print(txt)
+        rep.write(txt + '\n')
