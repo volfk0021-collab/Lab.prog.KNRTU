@@ -1,0 +1,8 @@
+d = {}
+for l in open("grades.txt", encoding="utf-8"):
+    p = l.strip().split(",")
+    n, g = p[0].strip(), float(p[1])
+    d.setdefault(n, []).append(g)
+
+for n, g in d.items():
+    print(n, sum(g) / len(g))
