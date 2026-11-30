@@ -1,0 +1,12 @@
+nums = []
+with open("numbers.txt", "r", encoding="utf-8") as f:
+    for l in f:
+        nums.append(int(l.strip()))
+s = sum(nums)
+avg = s / len(nums)
+
+with open("result.txt", "w", encoding="utf-8") as f:
+    f.write(f"Сумма: {s}\n")
+    f.write(f"Среднее: {avg:.2f}\n")
+
+print("Готово")
