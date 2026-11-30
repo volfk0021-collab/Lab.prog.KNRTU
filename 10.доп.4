@@ -1,0 +1,9 @@
+a = open('logпример.txt')
+A = [x for x in a.readlines()]
+
+with open('result.txt', 'w', encoding='utf-8') as out:
+    for i in A:
+        if 'ERROR' in i:
+            F = [x for x in i.split()]
+            line = f"{F[0]} {F[1]}"
+            out.write(line + '\n')
