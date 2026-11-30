@@ -1,0 +1,18 @@
+def add():
+    s = input("Введите текст (или пустую строку для выхода): ")
+    while s != "":
+        with open("notes.txt", "a", encoding="utf-8") as f:
+            f.write(s + "\n")
+        s = input("Введите текст (или пустую строку для выхода): ")
+
+def read():
+    try:
+        with open("notes.txt", "r", encoding="utf-8") as f:
+            print("\n--- Записи ---")
+            for line in f:
+                print(line.strip())
+    except FileNotFoundError:
+        print("Файл пуст или не создан.")
+
+add()
+read()
