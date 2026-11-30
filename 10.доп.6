@@ -1,0 +1,30 @@
+def load():
+    try:
+        return [l.strip() for l in open("tasks.txt", encoding="utf-8") if l.strip()]
+    except:
+        return []
+
+def save(t):
+    with open("tasks.txt", "w", encoding="utf-8") as f:
+        for x in t:
+            f.write(x + "\n")
+
+t = load()
+while True:
+    print("\n1 add 2 done 3 show 4 exit")
+    c = input("> ")
+    if c == "1":
+        t.append("[ ] " + input("task: "))
+        save(t)
+    elif c == "2":
+        for i, x in enumerate(t): print(i, x)
+        try:
+            n = int(input("num: "))
+            t[n] = t[n].replace("[ ]", "[X]", 1)
+            save(t)
+        except:
+            pass
+    elif c == "3":
+        for x in t: print(x)
+    elif c == "4":
+        break
